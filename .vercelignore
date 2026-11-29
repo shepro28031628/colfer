@@ -1,0 +1,8 @@
+node_modules
+.nuxt
+.output
+.data
+.claude
+index (1).html
+.env*
+.vercel
