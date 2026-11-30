@@ -22,6 +22,10 @@ Sitio de COLFEK S.A.S. (producción técnica, sonido, iluminación, pantallas LE
 - Estilos: `app/assets/css/main.css`
 - Logo: `public/logo.webp`
 
+## Créditos
+
+- Sonido de la intro (`public/audio/intro.mp3`): "Epic movie trailer whoosh impact" de [Mixkit](https://mixkit.co/free-sound-effects/cinematic/), bajo la Mixkit Sound Effects Free License (uso comercial gratuito, sin atribución obligatoria).
+
 ## Desarrollo
 
 ```bash

@@ -1,15 +1,18 @@
 <script setup lang="ts">
 // Intro a pantalla completa: brillo girando, el logo entra, las letras aparecen,
-// se dibuja una línea y suena una pieza corta de música. Se cierra sola,
+// se dibuja una línea y suena un efecto cinematográfico. Se cierra sola,
 // con un toque/clic en cualquier parte o con cualquier tecla.
 const done = useIntroDone()
-// La música solo suena en la intro de la página de Inicio
+// El sonido solo suena en la intro de la página de Inicio
 const withMusic = useRoute().path === '/'
 const leaving = ref(false)
 const soundOn = ref(false)
+const loadingSound = ref(false)
 const runId = ref(0) // cambiarlo reinicia las animaciones CSS
 const letters = [...'COLFEK']
 const DURATION = 3600
+// Con sonido la intro dura un poco más para que el golpe respire
+const DURATION_WITH_SOUND = 4300
 
 let timer: ReturnType<typeof setTimeout> | undefined
 let music: ReturnType<typeof createIntroMusic> = null
@@ -43,13 +46,23 @@ function onKey(e: KeyboardEvent) {
   finish()
 }
 
-/** Arranca la música y reinicia la animación para que ambas vayan sincronizadas. */
-function startShow() {
+/** Carga el audio, reinicia la animación y lo reproduce para que vayan sincronizados. */
+async function startShow() {
   if (!music) return
   soundOn.value = true
+  loadingSound.value = true
+  restartTimer(DURATION) // mantiene la intro abierta mientras carga
+  const ok = await music.load()
+  loadingSound.value = false
+  if (!ok) {
+    soundOn.value = false
+    return
+  }
+  // El usuario pudo silenciar o cerrar la intro mientras cargaba
+  if (!soundOn.value || leaving.value || done.value) return
   runId.value++
   music.play()
-  restartTimer(DURATION)
+  restartTimer(DURATION_WITH_SOUND)
 }
 
 async function toggleSound() {
@@ -121,7 +134,7 @@ onBeforeUnmount(() => {
           <path d="M22 9l-6 6M16 9l6 6" />
         </template>
       </svg>
-      <span>{{ soundOn ? 'Silenciar' : 'Activar sonido' }}</span>
+      <span>{{ loadingSound ? 'Cargando…' : soundOn ? 'Silenciar' : 'Activar sonido' }}</span>
     </button>
   </div>
 </template>
