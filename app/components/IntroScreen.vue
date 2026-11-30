@@ -3,6 +3,8 @@
 // se dibuja una línea y suena una pieza corta de música. Se cierra sola,
 // con un toque/clic en cualquier parte o con cualquier tecla.
 const done = useIntroDone()
+// La música solo suena en la intro de la página de Inicio
+const withMusic = useRoute().path === '/'
 const leaving = ref(false)
 const soundOn = ref(false)
 const runId = ref(0) // cambiarlo reinicia las animaciones CSS
@@ -51,6 +53,7 @@ function startShow() {
 }
 
 async function toggleSound() {
+  if (!withMusic) return
   if (soundOn.value) {
     music?.fadeOut(0.3)
     soundOn.value = false
@@ -73,6 +76,7 @@ onMounted(() => {
   window.addEventListener('keydown', onKey)
 
   // Si el navegador permite reproducir audio sin interacción, suena de una vez
+  if (!withMusic) return
   music = createIntroMusic()
   if (music?.ctx.state === 'running' && !reduce) startShow()
 })
@@ -100,6 +104,7 @@ onBeforeUnmount(() => {
       <span class="intro-skip">Toca para continuar</span>
     </div>
     <button
+      v-if="withMusic"
       class="intro-sound"
       :class="{ on: soundOn }"
       type="button"

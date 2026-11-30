@@ -97,7 +97,6 @@ const chips = services.slice(0, 3).map((s) => ({
       </span>
     </div>
     <div class="hero-c rv">
-      <span class="tag">Bogotá D.C. · Colombia</span>
       <h1>Transformamos ideas en <em>experiencias inolvidables</em></h1>
       <p class="lead">
         Producción técnica, sonido profesional, iluminación escénica, pantallas LED, estructuras y montaje de escenarios para

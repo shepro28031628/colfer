@@ -1,12 +1,15 @@
 /**
  * Animación "reveal on scroll": los elementos con la clase `.rv` aparecen
- * (clase `.on`) cuando entran en pantalla. Arranca cuando termina la intro
- * y se vuelve a ejecutar cada vez que se carga una página nueva.
+ * (clase `.on`) cuando entran en pantalla. Arranca cuando termina la intro.
+ *
+ * Un MutationObserver detecta los elementos nuevos que llegan al cambiar de página
+ * (incluida la transición entre páginas), así ninguna sección queda invisible.
  */
 export function useReveal() {
-  const nuxtApp = useNuxtApp()
   const done = useIntroDone()
   let io: IntersectionObserver | undefined
+  let mo: MutationObserver | undefined
+  let pending: ReturnType<typeof setTimeout> | undefined
 
   const scan = () => {
     if (!done.value) return
@@ -24,18 +27,26 @@ export function useReveal() {
     document.querySelectorAll('.rv:not(.on)').forEach((el) => io!.observe(el))
   }
 
+  const schedule = (ms = 60) => {
+    if (pending) clearTimeout(pending)
+    pending = setTimeout(scan, ms)
+  }
+
   onMounted(() => {
     watch(
       done,
       (isDone) => {
-        if (isDone) setTimeout(scan, 100)
+        if (isDone) schedule(100)
       },
       { immediate: true },
     )
-    nuxtApp.hook('page:finish', () => {
-      setTimeout(scan, 50)
-    })
+    mo = new MutationObserver(() => schedule())
+    mo.observe(document.body, { childList: true, subtree: true })
   })
 
-  onBeforeUnmount(() => io?.disconnect())
+  onBeforeUnmount(() => {
+    if (pending) clearTimeout(pending)
+    mo?.disconnect()
+    io?.disconnect()
+  })
 }
