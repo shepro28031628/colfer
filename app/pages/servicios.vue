@@ -14,6 +14,7 @@ useSeoMeta({
       lead="Todo lo técnico de tu evento con un solo equipo: planeamos, instalamos y operamos cada montaje de principio a fin."
     />
     <ServicesSection :heading="false" />
+    <ProcessSteps />
     <CtaBand />
   </div>
 </template>

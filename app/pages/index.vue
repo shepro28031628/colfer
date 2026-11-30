@@ -7,6 +7,7 @@ useSeoMeta({ title: 'COLFEK S.A.S.' })
     <HeroSection />
     <AboutSection />
     <ServicesSection :limit="4" />
+    <ProcessSteps />
     <WhySection />
     <CtaBand />
   </div>

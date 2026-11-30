@@ -71,4 +71,30 @@ export const reasons = [
   'Seguridad, cumplimiento y excelencia en cada montaje.',
 ]
 
-export const eventTypes = ['Concierto', 'Evento corporativo', 'Festival', 'Evento social', 'Otro']
+export const processSteps = [
+  {
+    title: 'Cuéntanos tu evento',
+    text: 'Escríbenos por WhatsApp o en el formulario con la fecha, el lugar y lo que tienes en mente.',
+  },
+  {
+    title: 'Propuesta a la medida',
+    text: 'Te enviamos una propuesta con el sonido, la iluminación, las pantallas y las estructuras que necesitas.',
+  },
+  {
+    title: 'Montaje seguro',
+    text: 'Nuestro equipo técnico instala cada elemento con seguridad y cumplimiento.',
+  },
+  {
+    title: 'Operación en vivo',
+    text: 'Operamos el show de principio a fin para que tú solo te preocupes por disfrutarlo.',
+  },
+]
+
+export const phones = [
+  { number: '573118763552', label: '311 876 3552' },
+  { number: '573115701626', label: '311 570 1626' },
+]
+
+export const INSTAGRAM_URL = 'https://www.instagram.com/colfek_sas/'
+
+export const eventTypes =['Concierto', 'Evento corporativo', 'Festival', 'Evento social', 'Otro']

@@ -6,6 +6,12 @@ for (let x = -20, k = 0; x < 1640; x += 34, k++) {
   const s = 0.9 + ((x * 7) % 5) / 10
   crowd.push({ x, y, s, hand: k % 3 === 1 })
 }
+
+// Chips flotantes: los tres servicios más visibles en tarima
+const chips = services.slice(0, 3).map((s) => ({
+  label: s.title === 'Video & pantallas' ? 'Pantallas LED' : s.title,
+  icon: s.icon,
+}))
 </script>
 
 <template>
@@ -82,6 +88,14 @@ for (let x = -20, k = 0; x < 1640; x += 34, k++) {
         </template>
       </g>
     </svg>
+    <!-- Chips flotantes sobre el escenario (solo en pantallas grandes) -->
+    <div class="chips" aria-hidden="true">
+      <span v-for="(chip, i) in chips" :key="chip.label" class="chip" :class="`chip-${i + 1}`">
+        <!-- eslint-disable-next-line vue/no-v-html -- íconos estáticos -->
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" v-html="chip.icon" />
+        {{ chip.label }}
+      </span>
+    </div>
     <div class="hero-c rv">
       <span class="tag">Bogotá D.C. · Colombia</span>
       <h1>Transformamos ideas en <em>experiencias inolvidables</em></h1>

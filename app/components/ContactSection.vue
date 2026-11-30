@@ -2,11 +2,6 @@
 const PHONE_PATH =
   'M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1.9.4 1.8.7 2.7a2 2 0 0 1-.5 2.1L8 9.8a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.7.7a2 2 0 0 1 1.7 2z'
 
-const phones = [
-  { number: '573118763552', label: '311 876 3552' },
-  { number: '573115701626', label: '311 570 1626' },
-]
-
 const form = reactive({
   name: '',
   tel: '',
@@ -54,7 +49,7 @@ function onSend(e: MouseEvent) {
             </svg>
             <div><small>Teléfono / WhatsApp</small><strong>{{ p.label }}</strong></div>
           </a>
-          <a class="ii" href="https://www.instagram.com/colfek_sas/" target="_blank" rel="noopener">
+          <a class="ii" :href="INSTAGRAM_URL" target="_blank" rel="noopener">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
               <rect x="2" y="2" width="20" height="20" rx="5" /><circle cx="12" cy="12" r="4" /><circle cx="17.5" cy="6.5" r="1" fill="currentColor" />
             </svg>
